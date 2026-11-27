@@ -92,6 +92,11 @@ export default function Navbar() {
           </Link>
         </div>
 
+        {/* ---------- Demo notice (desktop, fills the gap between Help and the theme toggle) ---------- */}
+        <div className="hidden min-w-0 flex-1 justify-center md:flex">
+          <DemoNotice />
+        </div>
+
         {/* ---------- Desktop right cluster ---------- */}
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle />
@@ -223,6 +228,11 @@ export default function Navbar() {
             )}
           </button>
         </div>
+      </div>
+
+      {/* Mobile has no spare room in the bar, so the demo notice gets its own strip. */}
+      <div className="flex justify-center border-t border-[var(--neon-amber)]/30 bg-[var(--tint-amber)] px-4 py-1.5 md:hidden">
+        <DemoNotice compact />
       </div>
 
       {user && !user.emailVerified && (
@@ -451,6 +461,29 @@ function MobileDrawer({
 /* =============================================================
    Small building blocks
    ============================================================= */
+
+// Shown on every page: this is a portfolio demo, not a real store.
+// Added after a real person registered thinking they could buy/sell.
+function DemoNotice({ compact = false }: { compact?: boolean }) {
+  return (
+    <p
+      role="note"
+      title="This is a demo project site. Nothing is actually sold here."
+      className={`flex min-w-0 items-center gap-2 text-xs font-semibold text-[var(--neon-amber)] ${
+        compact
+          ? ''
+          : 'rounded-full border border-[var(--neon-amber)]/40 bg-[var(--tint-amber)] px-2 py-1'
+      }`}
+    >
+      <span className="shrink-0 rounded-full bg-[var(--neon-amber)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--bg-panel)]">
+        Demo
+      </span>
+      <span className={`truncate ${compact ? '' : 'hidden pr-1 lg:inline'}`}>
+        Demo project site. Nothing is sold here.
+      </span>
+    </p>
+  );
+}
 
 type IconLinkProps = {
   href: string;

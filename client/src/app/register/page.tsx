@@ -154,6 +154,19 @@ export default function RegisterPage() {
           Create an account
         </h1>
 
+        {/* Demo-site warning — a real person registered expecting a live store. */}
+        <div
+          role="note"
+          className="mb-6 rounded-md border border-[var(--neon-amber)]/40 bg-[var(--tint-amber)] p-3 text-sm text-[var(--neon-amber)]"
+        >
+          <p className="font-bold">This is a demo project site</p>
+          <p className="mt-1 text-[var(--text-primary)]">
+            ElectroMarket is a portfolio project. Nothing is actually sold here, and no
+            real orders or payments will happen. Please don&apos;t use real personal
+            details or ID documents.
+          </p>
+        </div>
+
         {displayError && (
           <div className="mb-4 flex items-start justify-between gap-2 rounded-md border border-[var(--neon-danger)]/40 bg-[var(--tint-danger)] p-3 text-sm text-[var(--neon-danger)]">
             <span>{displayError}</span>
