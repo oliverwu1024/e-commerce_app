@@ -231,7 +231,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile has no spare room in the bar, so the demo notice gets its own strip. */}
-      <div className="flex justify-center border-t border-[var(--neon-amber)]/30 bg-[var(--tint-amber)] px-4 py-1.5 md:hidden">
+      <div className="flex justify-center border-t border-[var(--neon-amber)]/30 bg-[var(--tint-amber)] px-4 py-2 md:hidden">
         <DemoNotice compact />
       </div>
 
@@ -469,17 +469,24 @@ function DemoNotice({ compact = false }: { compact?: boolean }) {
     <p
       role="note"
       title="This is a demo project site. Nothing is actually sold here."
-      className={`flex min-w-0 items-center gap-2 text-xs font-semibold text-[var(--neon-amber)] ${
+      className={`flex min-w-0 items-center gap-2.5 text-sm font-semibold text-[var(--neon-amber)] ${
         compact
           ? ''
-          : 'rounded-full border border-[var(--neon-amber)]/40 bg-[var(--tint-amber)] px-2 py-1'
+          : 'rounded-full border-2 border-[var(--neon-amber)]/60 bg-[var(--tint-amber)] px-2.5 py-1.5'
       }`}
     >
-      <span className="shrink-0 rounded-full bg-[var(--neon-amber)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--bg-panel)]">
-        Demo
+      <span className="shrink-0 rounded-full bg-[var(--neon-amber)] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--bg-panel)]">
+        ⚠ Demo
       </span>
-      <span className={`truncate ${compact ? '' : 'hidden pr-1 lg:inline'}`}>
-        Demo project site. Nothing is sold here.
+      <span className={`truncate ${compact ? '' : 'pr-1.5'}`}>
+        {compact ? (
+          'Demo project site. Nothing is sold here.'
+        ) : (
+          <>
+            <span className="lg:hidden">Demo site, nothing sold</span>
+            <span className="hidden lg:inline">Demo project site. Nothing is sold here.</span>
+          </>
+        )}
       </span>
     </p>
   );
